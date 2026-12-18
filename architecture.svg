@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="535" viewBox="0 0 1280 535" style="background:#ffffff;font-family:Segoe UI,Arial,sans-serif;">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="context-stroke"/></marker></defs>
+<rect x="30.0" y="12.0" width="900.0" height="30.0" rx="0" fill="none" stroke="none" stroke-width="1.8" />
+<text x="480.0" y="31.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Smart Home WSN: Plant and Human-Centric HVAC</text>
+<rect x="30.0" y="55.0" width="280.0" height="395.0" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="170.0" y="78.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Zone 1: Plant</text>
+<rect x="48.0" y="110.0" width="115.0" height="42.0" rx="10" fill="#f8cecc" stroke="#b85450" stroke-width="1.8" />
+<text x="105.5" y="135.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#0f172a">Soil Moisture</text>
+<rect x="177.0" y="110.0" width="115.0" height="42.0" rx="10" fill="#f8cecc" stroke="#b85450" stroke-width="1.8" />
+<text x="234.5" y="135.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#0f172a">Light Sensor</text>
+<rect x="48.0" y="205.0" width="244.0" height="55.0" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8" />
+<text x="170.0" y="227.5" text-anchor="middle" font-size="13" font-weight="normal" fill="#0f172a">30 kOhm Divider</text>
+<text x="170.0" y="245.5" text-anchor="middle" font-size="13" font-weight="normal" fill="#0f172a">+ 100 uF Cap</text>
+<rect x="48.0" y="355.0" width="244.0" height="60.0" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8" />
+<text x="170.0" y="380.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">XBee S2C</text>
+<text x="170.0" y="398.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#0f172a">End Device (AD0 / 0x92)</text>
+<rect x="395.0" y="55.0" width="490.0" height="395.0" rx="10" fill="#f5f5f5" stroke="#666666" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="640.0" y="78.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Center: Hub &amp; Cloud</text>
+<rect x="415.0" y="95.0" width="205.0" height="100.0" rx="40" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.8" />
+<text x="517.5" y="140.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">AWS IoT Core</text>
+<text x="517.5" y="158.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#0f172a">MQTT / TLS 1.2</text>
+<rect x="665.0" y="115.0" width="200.0" height="65.0" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="1.8" />
+<text x="765.0" y="142.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Web App &amp; SQLite</text>
+<text x="765.0" y="160.5" text-anchor="middle" font-size="13" font-weight="normal" fill="#0f172a">CloudWatch + Local DB</text>
+<rect x="425.0" y="235.0" width="430.0" height="65.0" rx="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.8" />
+<text x="640.0" y="262.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ESP32 Gateway</text>
+<text x="640.0" y="280.5" text-anchor="middle" font-size="13" font-weight="normal" fill="#0f172a">Protocol Translation + Wi-Fi AP</text>
+<rect x="425.0" y="355.0" width="210.0" height="60.0" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8" />
+<text x="530.0" y="380.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">XBee S2C</text>
+<text x="530.0" y="398.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#0f172a">Coordinator (VR=0x4064)</text>
+<rect x="960.0" y="55.0" width="290.0" height="395.0" rx="10" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="1105.0" y="78.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Zone 2: Bedroom (Human-Centric)</text>
+<rect x="980.0" y="105.0" width="115.0" height="42.0" rx="10" fill="#f8cecc" stroke="#b85450" stroke-width="1.8" />
+<text x="1037.5" y="130.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#0f172a">IR Sensor (PIR)</text>
+<rect x="1115.0" y="105.0" width="115.0" height="42.0" rx="10" fill="#f8cecc" stroke="#b85450" stroke-width="1.8" />
+<text x="1172.5" y="130.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#0f172a">Temp (DHT22)</text>
+<rect x="980.0" y="215.0" width="115.0" height="65.0" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8" />
+<text x="1037.5" y="242.5" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ESP32</text>
+<text x="1037.5" y="260.5" text-anchor="middle" font-size="13" font-weight="normal" fill="#0f172a">Wi-Fi MQTT</text>
+<rect x="1115.0" y="205.0" width="115.0" height="34.0" rx="10" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.8" />
+<text x="1172.5" y="226.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#0f172a">HVAC Fan (PWM)</text>
+<rect x="1115.0" y="250.0" width="115.0" height="34.0" rx="10" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.8" />
+<text x="1172.5" y="271.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#0f172a">Red LED (Heat)</text>
+<rect x="980.0" y="355.0" width="250.0" height="60.0" rx="10" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.8" />
+<text x="1105.0" y="380.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#0f172a">Local 20 s Vacancy</text>
+<text x="1105.0" y="398.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#0f172a">15-30 C Plant Bounds</text>
+<rect x="30.0" y="475.0" width="1220.0" height="35.0" rx="10" fill="#ffffff" stroke="#999999" stroke-width="1.8" />
+<text x="640.0" y="496.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#0f172a">Red: Sensors  |  Yellow: Conditioning &amp; Radios  |  Purple: Actuators  |  Orange: Edge Gateway &amp; Cloud  |  Zone 1: Zigbee 802.15.4  |  Zone 2: Wi-Fi MQTT</text>
+<line x1="105.5" y1="152.0" x2="170.0" y2="205.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+<line x1="234.5" y1="152.0" x2="170.0" y2="205.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+<line x1="170.0" y1="260.0" x2="170.0" y2="355.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+<rect x="116.0" y="296.5" width="108" height="22" rx="5" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<text x="170.0" y="311.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">AD0</text>
+<line x1="530.0" y1="355.0" x2="640.0" y2="300.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="531.0" y="316.5" width="108" height="22" rx="5" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<text x="585.0" y="331.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">UART2</text>
+<line x1="640.0" y1="235.0" x2="517.5" y2="195.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="524.75" y="204.0" width="108" height="22" rx="5" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<text x="578.75" y="219.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">MQTT / TLS</text>
+<line x1="620.0" y1="146.25" x2="665.0" y2="146.25" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<line x1="1037.5" y1="147.0" x2="1037.5" y2="215.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+<line x1="1115.0" y1="126.0" x2="1095.0" y2="247.5" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+<line x1="1095.0" y1="234.75" x2="1115.0" y2="234.75" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+<line x1="1095.0" y1="257.25" x2="1115.0" y2="257.25" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+<line x1="292.0" y1="385.0" x2="425.0" y2="385.0" stroke="#82b366" stroke-width="3" marker-end="url(#arr)" />
+<rect x="304.5" y="374.0" width="108" height="22" rx="5" fill="#ffffff" stroke="#82b366" stroke-width="1"/>
+<text x="358.5" y="389.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Zigbee 802.15.4</text>
+<line x1="855.0" y1="257.5" x2="980.0" y2="257.5" stroke="#6c8ebf" stroke-width="3" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="863.5" y="246.5" width="108" height="22" rx="5" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<text x="917.5" y="261.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Wi-Fi / MQTT</text>
+</svg>
