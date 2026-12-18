@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartHome - LeafPulse</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Fixed-geometry top header: unaffected by A+/A- scaling -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 11L12 4.5L20 11V19.5C20 20.05 19.55 20.5 19 20.5H5C4.45 20.5 4 20.05 4 19.5V11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M9.5 20.5V14.5H14.5V20.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-name">SmartHome</span>
+      </div>
+
+      <div class="menu-wrap" id="systemMenuWrap">
+        <button
+          id="systemMenuBtn"
+          type="button"
+          class="hdr-btn hdr-select"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="systemMenu"
+        >
+          <span id="systemMenuLabel">LeafPulse</span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div class="menu-popover" id="systemMenu" role="menu" hidden>
+          <button type="button" class="menu-item is-active" role="menuitemradio" aria-checked="true" data-system="leafguard">
+            <div class="menu-item-row">
+              <span class="menu-item-title">LeafPulse</span>
+              <svg class="menu-check" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span class="menu-item-sub">Plant water and backup buzzer</span>
+          </button>
+          <button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-system="hvac">
+            <div class="menu-item-row">
+              <span class="menu-item-title">Central HVAC</span>
+              <svg class="menu-check" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span class="menu-item-sub">Central heating and cooling</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="font-controls" role="group" aria-label="Reading text size">
+        <button id="fontDecBtn" type="button" class="hdr-btn hdr-subtle" aria-label="Decrease reading text size">A-</button>
+        <button id="fontIncBtn" type="button" class="hdr-btn hdr-subtle" aria-label="Increase reading text size">A+</button>
+      </div>
+
+      <button
+        id="openParentBtn"
+        type="button"
+        class="hdr-btn hdr-primary settings-btn"
+        aria-haspopup="dialog"
+        aria-controls="parentDrawer"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" id="lockBtnIcon">
+          <rect x="4" y="11" width="16" height="10" rx="2.5" stroke="currentColor" stroke-width="2" />
+          <path d="M8 11V7.5C8 5.29 9.79 3.5 12 3.5C14.21 3.5 16 5.29 16 7.5V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span id="openParentLabel">Settings</span>
+      </button>
+    </header>
+
+    <main class="main-stack" id="mainContent">
+      <!-- VIEW 1: LEAFPULE PLANT CARE -->
+      <div id="leafguardView" class="view-stack">
+        <section class="card hero-card" id="heroCard" aria-live="polite" aria-labelledby="heroTitle">
+          <div class="hero-icon" id="heroIcon" aria-hidden="true">
+            <svg width="52" height="52" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="#E8F0EA" />
+              <path d="M14 33C14 21 22 14 35 13C34 26 27 33 14 33Z" stroke="#1B4332" stroke-width="2.6" stroke-linejoin="round" />
+              <path d="M14 33L25 22" stroke="#1B4332" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="hero-copy">
+            <p class="eyebrow">Mint Plant and Room</p>
+            <h1 class="hero-title" id="heroTitle">Checking on your plant</h1>
+            <p class="hero-body" id="heroBody">Reading the latest moisture and room comfort.</p>
+          </div>
+          <span class="hero-badge" id="heroBadge">Healthy</span>
+        </section>
+
+        <section class="card meters-card" aria-labelledby="metersHeading">
+          <h2 class="section-heading" id="metersHeading">Today at a glance</h2>
+
+          <div class="meters-grid">
+            <article class="meter-tile">
+              <div class="meter-head">
+                <span class="meter-name">Soil Water</span>
+                <span class="meter-state" id="soilLabel">Checking</span>
+              </div>
+              <div
+                class="meter-track"
+                role="progressbar"
+                id="soilBarRole"
+                aria-label="Soil water level"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="meter-fill" id="soilFill" style="width: 0%"></div>
+              </div>
+              <p class="meter-value" id="soilValue">Waiting for reading</p>
+            </article>
+
+            <article class="meter-tile">
+              <div class="meter-head">
+                <span class="meter-name">Backup Buzzer</span>
+                <span class="meter-state" id="buzzerLabel">Quiet</span>
+              </div>
+              <div
+                class="meter-track"
+                role="progressbar"
+                id="buzzerBarRole"
+                aria-label="Backup buzzer status"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="meter-fill" id="buzzerFill" style="width: 0%"></div>
+              </div>
+              <p class="meter-value" id="buzzerValue">Arms if moisture &lt; 25% or &gt; 95%</p>
+            </article>
+
+            <article class="meter-tile">
+              <div class="meter-head">
+                <span class="meter-name">Plant Comfort</span>
+                <span class="meter-state" id="comfortLabel">Checking</span>
+              </div>
+              <div
+                class="meter-track"
+                role="progressbar"
+                id="comfortBarRole"
+                aria-label="Plant comfort score"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="meter-fill" id="comfortFill" style="width: 0%"></div>
+              </div>
+              <p class="meter-value" id="comfortValue">Checking plant comfort</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- VIEW 2: CENTRAL HVAC CONTROL -->
+      <div id="hvacView" class="view-stack" hidden>
+        <section class="card hero-card" id="hvacHeroCard" aria-live="polite" aria-labelledby="hvacHeroTitle">
+          <div class="hero-icon" aria-hidden="true">
+            <svg width="52" height="52" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="#E8F0EA" />
+              <path d="M24 14V30M19 29C19 31.8 21.2 34 24 34C26.8 34 29 31.8 29 29C29 27.1 28 25.5 26.5 24.7V16.5C26.5 15.1 25.4 14 24 14C22.6 14 21.5 15.1 21.5 16.5V24.7C20 25.5 19 27.1 19 29Z" stroke="#1B4332" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="hero-copy">
+            <p class="eyebrow">Central HVAC System</p>
+            <h1 class="hero-title" id="hvacHeroTitle">Checking room temperature</h1>
+            <p class="hero-body" id="hvacHeroBody">Follows household comfort and alerts if the mint plant gets too hot or cold.</p>
+          </div>
+          <span class="hero-badge" id="hvacHeroBadge">Goal reached</span>
+        </section>
+
+        <!-- Smart Relative Comfort + Live Hardware LED State -->
+        <section class="card" aria-labelledby="kidComfortHeading">
+          <div class="notes-header">
+            <h2 class="section-heading" id="kidComfortHeading">Tell Central HVAC how it feels</h2>
+            <span class="freshness-text" id="targetTempBadge">Target: 22.0 &deg;C</span>
+          </div>
+          <p class="drawer-caption" id="comfortStatusMsg">Goal reached (22.0 &deg;C). Central HVAC is resting.</p>
+
+          <div class="comfort-grid-two" role="group" aria-label="Comfort feedback">
+            <button type="button" class="btn btn-choice comfort-btn" data-feeling="cold" id="btnFeelCold">I'm Cold</button>
+            <button type="button" class="btn btn-choice comfort-btn" data-feeling="hot" id="btnFeelHot">I'm Hot</button>
+          </div>
+          <p class="pin-hint" id="cooldownHint" role="status"></p>
+
+          <!-- Uniform 3-tile grid: every tile has header + progress bar + readout -->
+          <div class="meters-grid hvac-stats-grid">
+            <article class="meter-tile">
+              <div class="meter-head">
+                <span class="meter-name">Room Temp</span>
+                <span class="meter-state" id="hvacTempPill">Comfortable</span>
+              </div>
+              <div class="meter-track" aria-hidden="true">
+                <div class="meter-fill" id="hvacTempFill" style="width: 48%"></div>
+              </div>
+              <p class="meter-value" id="hvacTempReadout">22.0 &deg;C measured</p>
+            </article>
+
+            <article class="meter-tile">
+              <div class="meter-head">
+                <span class="meter-name"><span class="led-dot led-red" aria-hidden="true"></span>Heating</span>
+                <span class="meter-state" id="redLedPill">0%</span>
+              </div>
+              <div class="meter-track" aria-hidden="true">
+                <div class="meter-fill fill-red" id="redLedFill" style="width: 0%"></div>
+              </div>
+              <p class="meter-value" id="redLedText">Heating resting</p>
+            </article>
+
+            <article class="meter-tile">
+              <div class="meter-head">
+                <span class="meter-name"><span class="led-dot led-blue" aria-hidden="true"></span>Cooling</span>
+                <span class="meter-state" id="blueLedPill">0%</span>
+              </div>
+              <div class="meter-track" aria-hidden="true">
+                <div class="meter-fill fill-blue" id="blueLedFill" style="width: 0%"></div>
+              </div>
+              <p class="meter-value" id="blueLedText">Cooling resting</p>
+            </article>
+          </div>
+
+          <!-- Compact Escalated Target Strip (no duplicate manual drawer buttons) -->
+          <div class="inline-override-bar">
+            <div id="hvacLockedBox" class="locked-inline">
+              <span class="freshness-text" id="hvacLockTimer">Locked (5-min PIN)</span>
+              <button type="button" class="btn btn-subtle" id="hvacUnlockBtn">Unlock Exact Target</button>
+            </div>
+            <div id="hvacUnlockedBox" class="target-step-row" hidden>
+              <span class="freshness-text" id="hvacUnlockBadge">Unlocked 5:00</span>
+              <div class="stepper-controls">
+                <button type="button" class="btn btn-subtle" id="targetDownBtn" aria-label="Decrease target 1 degree">-1 &deg;C</button>
+                <span class="target-readout" id="parentTargetDisplay">22.0 &deg;C</span>
+                <button type="button" class="btn btn-subtle" id="targetUpBtn" aria-label="Increase target 1 degree">+1 &deg;C</button>
+                <button type="button" class="btn btn-subtle" id="openFullSettingsBtn">More Overrides</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Shared Chunk 3: Plant Care Notes & Freshness -->
+      <section class="card notes-card" aria-labelledby="notesHeading">
+        <div class="notes-header">
+          <h2 class="section-heading" id="notesHeading">Plant Care Notes</h2>
+          <span class="freshness-text" id="freshnessText">Updated just now</span>
+        </div>
+        <div class="notes-list" id="notesList" aria-live="polite">
+          <p class="note-item">Everything looks steady. No extra chores needed right now.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Unglamorous Bottom-Right Debug Toggle Button -->
+  <button
+    id="debugToggleBtn"
+    type="button"
+    class="debug-fab"
+    aria-haspopup="dialog"
+    aria-controls="debugDrawer"
+  >Debug</button>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside
+    class="drawer"
+    id="parentDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+    hidden
+  >
+    <div class="drawer-header">
+      <h2 id="drawerTitle">Home Settings</h2>
+      <button type="button" class="btn btn-subtle" id="closeDrawerBtn" aria-label="Close home settings">Close</button>
+    </div>
+
+    <div class="drawer-body">
+      <form id="pinForm" class="drawer-section">
+        <p class="drawer-intro">Enter the Home PIN to unlock exact target controls, manual heating or cooling overrides, and cloud sync for 5 minutes.</p>
+        <label class="field-label" for="pinInput">Home PIN</label>
+        <div class="pin-row">
+          <input
+            id="pinInput"
+            type="password"
+            inputmode="numeric"
+            maxlength="8"
+            placeholder="4-digit PIN"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary">Unlock</button>
+        </div>
+        <p class="pin-hint" id="pinFeedback" role="status"></p>
+      </form>
+
+      <div id="unlockedPanel" class="unlocked-stack" hidden>
+        <div class="drawer-section">
+          <div class="section-row">
+            <h3>Central HVAC Override</h3>
+            <button type="button" class="btn btn-subtle" id="lockBtn">Lock Now</button>
+          </div>
+          <p class="drawer-caption" id="sessionTimerCaption">Unlocked for 5:00</p>
+          <p class="drawer-caption" id="climateSummary">Human settings take priority; plant alerts warn if temperature crosses 15 &deg;C or 30 &deg;C.</p>
+
+          <div class="thermo-card">
+            <div class="section-row">
+              <p class="control-label">Thermometer Controller</p>
+              <button type="button" class="btn btn-subtle" id="autoResumeBtn">Auto</button>
+            </div>
+            <div class="thermo-readouts">
+              <span>Now: <strong id="drawerNowTemp">-- &deg;C</strong></span>
+              <span>Target: <strong id="drawerTargetTemp">22.5 &deg;C</strong></span>
+            </div>
+            <input
+              id="thermoSlider"
+              class="thermo-slider"
+              type="range"
+              min="10"
+              max="35"
+              step="0.5"
+              value="22.5"
+              aria-label="Target room temperature in Celsius"
+            />
+            <div class="thermo-scale">
+              <span>10 &deg;C (Cool)</span>
+              <span>22.5 &deg;C</span>
+              <span>35 &deg;C (Heat)</span>
+            </div>
+          </div>
+
+          <div class="bounds-card">
+            <p class="control-label">Comfort Temp Range (Min / Max)</p>
+            <div class="bounds-row">
+              <label class="bound-field">
+                <span>Min (&deg;C)</span>
+                <input id="minTempInput" type="number" min="10" max="34" step="0.5" value="18.0" />
+              </label>
+              <label class="bound-field">
+                <span>Max (&deg;C)</span>
+                <input id="maxTempInput" type="number" min="11" max="35" step="0.5" value="28.0" />
+              </label>
+              <button type="button" class="btn btn-primary" id="applyBoundsBtn">Apply</button>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <p class="control-label">HVAC Control Mode</p>
+              <p class="drawer-caption">Auto uses IR + room temp; Manual keeps cloud/app override.</p>
+            </div>
+            <div class="preset-grid" role="group" aria-label="HVAC control mode" style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-choice" data-z2-mode="auto" id="overrideModeAutoBtn">Auto</button>
+              <button type="button" class="btn btn-choice" data-z2-mode="manual" id="overrideModeManualBtn">Manual</button>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <p class="control-label">Eco Mode (17–27 &deg;C)</p>
+              <p class="drawer-caption">Widens HVAC deadband when vacant while protecting the plant.</p>
+            </div>
+            <button type="button" class="btn btn-subtle" id="ecoModeBtn" aria-pressed="false" aria-label="Toggle Eco mode">Off</button>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <p class="control-label">Backup Buzzer</p>
+              <p class="drawer-caption">Silence the 60-second plant buzzer while watering.</p>
+            </div>
+            <button type="button" class="btn btn-subtle" id="buzzerMuteBtn" aria-pressed="false" aria-label="Mute backup buzzer">Armed</button>
+          </div>
+          <p class="drawer-caption" id="commandStatus" role="status"></p>
+        </div>
+
+        <div class="drawer-section">
+          <h3>Sync and Storage</h3>
+          <div class="preset-grid sync-grid" role="group" aria-label="Storage sync mode">
+            <button type="button" class="btn btn-choice" data-cloud="local">Local Only</button>
+            <button type="button" class="btn btn-choice" data-cloud="aws_ready">AWS IoT Sync</button>
+          </div>
+          <p class="drawer-caption" id="storageSummary">Checking local rollup savings...</p>
+          <a class="btn btn-subtle full-link" href="/api/export-csv">Download Overnight Log (CSV)</a>
+        </div>
+
+        <div class="drawer-section">
+          <h3>Alert Rules</h3>
+          <ul class="rules-list" id="rulesList"></ul>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Slide-over 3-Mode Debug Side Panel -->
+  <div class="drawer-backdrop" id="debugBackdrop" hidden></div>
+  <aside
+    class="drawer"
+    id="debugDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="debugDrawerTitle"
+    hidden
+  >
+    <div class="drawer-header">
+      <h2 id="debugDrawerTitle">Operating Mode and Debug</h2>
+      <button type="button" class="btn btn-subtle" id="closeDebugBtn" aria-label="Close debug panel">Close</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h3>3 Operating Modes</h3>
+        <p class="drawer-caption">Switch smoothly without reloading the page.</p>
+        <div class="mode-stack" role="group" aria-label="Operating mode selector">
+          <button type="button" class="btn btn-choice mode-btn" data-opmode="real">
+            1. Real Hardware (N/A if offline)
+          </button>
+          <button type="button" class="btn btn-choice mode-btn" data-opmode="emulated">
+            2. Emulated HVAC (Heating / Cooling Ramp)
+          </button>
+          <button type="button" class="btn btn-choice mode-btn" data-opmode="static_mock">
+            3. Static Mock (No Thermal Ramp)
+          </button>
+        </div>
+        <p class="drawer-caption" id="debugSourceStatus">Mode: Emulated HVAC</p>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Zone 2 Control Mode (Cloud MQTT)</h3>
+        <p class="drawer-caption">Auto uses IR sensor + local temp; Manual lets the app override LEDs while keeping live temp updates.</p>
+        <div class="scenario-grid" role="group" aria-label="Zone 2 control mode">
+          <button type="button" class="btn btn-choice" data-z2-mode="auto">Auto (IR + Local)</button>
+          <button type="button" class="btn btn-choice" data-z2-mode="manual">Manual (App Override)</button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Plant Scenarios</h3>
+        <div class="scenario-grid" role="group" aria-label="Plant scenarios">
+          <button type="button" class="btn btn-choice" data-plant-sc="live_csv">Overnight CSV</button>
+          <button type="button" class="btn btn-choice" data-plant-sc="healthy">Healthy Mint</button>
+          <button type="button" class="btn btn-choice" data-plant-sc="thirsty">Thirsty Dry</button>
+          <button type="button" class="btn btn-choice" data-plant-sc="flooding">Flooding</button>
+          <button type="button" class="btn btn-choice" data-plant-sc="deadzone">Deadzone Wire</button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Climate Scenarios</h3>
+        <div class="scenario-grid" role="group" aria-label="Climate scenarios">
+          <button type="button" class="btn btn-choice" data-hvac-sc="normal">Normal (22.5 &deg;C)</button>
+          <button type="button" class="btn btn-choice" data-hvac-sc="nuclear_winter">Winter (-18 &deg;C)</button>
+          <button type="button" class="btn btn-choice" data-hvac-sc="nuke_heatwave">Heatwave (48.5 &deg;C)</button>
+          <button type="button" class="btn btn-choice" data-hvac-sc="empty_eco">Eco (26.5 &deg;C)</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

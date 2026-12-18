@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+*.md
+__pycache__/
+*.py[cod]
+*.db
